@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>My Minecraft Server</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+    body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top,#3a1f2f,#0f1620),
+        repeating-linear-gradient(
+        45deg,
+        rgba(255,143,177,.05) 0px,
+        rgba(255,143,177,.05) 2px,
+        transparent 2px,
+        transparent 6px
+        );
+
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      padding:60px 20px;
+    }
+
+    /* HERO */
+    .hero{
+      text-align:center;
+      margin-bottom:80px;
+    }
+    .hero h1{
+      font-size:3rem;
+      letter-spacing:2px;
+    }
+    .hero span{
+    color:#ff8fb1;
+    text-shadow:0 0 12px rgba(255,143,177,.6);
+    }
+    .hero p{
+      color:#ddd;
+      margin-top:15px;
+      font-size:1.1rem;
+    }
+    .hero .ip{
+      margin-top:35px;
+      display:inline-block;
+      padding:18px 30px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#ff5c8a,#ff8fb1);
+      border:1px solid #ffb3c7;
+      font-size:1.05rem;
+      cursor:pointer;
+      transition:.2s;
+      user-select:none;
+    }
+    .hero .ip:hover{transform:scale(1.05)}
+
+    #player-status{
+      margin-top:15px;
+      font-size:1rem;
+      color:#55ff99;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+    .card{
+      background:rgba(43,58,74,.85);
+      border:1px solid #6fa8dc55;
+      border-radius:20px;
+      padding:25px;
+      transition:.25s;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:#ff8fb1;
+    }
+    .card h3{
+      margin-bottom:12px;
+      color:#ffd700;
+    }
+    .card p{
+      color:#ddd;
+      line-height:1.6;
+    }
+
+    .actions{
+      margin-top:70px;
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      padding:14px 26px;
+      border-radius:50px;
+      font-weight:600;
+      min-width:160px;
+      text-align:center;
+      color:#fff;
+      background:linear-gradient(135deg,#ff5c8a,#ff8fb1);
+      border:none;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .btn.alt{
+    background:#2b3a4a;
+    color:#6fa8dc;
+    border:1px solid #6fa8dc;
+    }
+    .btn:hover{transform:scale(1.06)}
+
+    footer{
+      margin-top:80px;
+      text-align:center;
+      color:#aaa;
+      font-size:.9rem;
+    }
+
+    @media (max-width:768px){
+      .hero h1{font-size:2.2rem}
+      .hero p{font-size:1rem}
+      .hero .ip{width:100%;font-size:1rem;padding:14px}
+      .grid{grid-template-columns:1fr}
+      .btn{width:100%;min-width:unset}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>My <span>Minecraft</span> Server</h1>
+    <p>Server cộng đồng • Chơi vui vẻ • Không toxic</p>
+
+    <div class="ip" id="copy-ip">
+      Nhấn để copy IP: <b>play.example.com</b>
+    </div>
+
+    <div id="player-status">🟢 Online: -- / --</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Sinh tồn</h3><p>Survival thuần, chơi lâu dài.</p></div>
+    <div class="card"><h3>Cộng đồng</h3><p>Vui vẻ – thân thiện.</p></div>
+    <div class="card"><h3>Event</h3><p>Mini game và quà tặng mỗi tuần.</p></div>
+    <div class="card"><h3>Anti-Hack</h3><p>Bảo vệ trải nghiệm công bằng.</p></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btn-join">🚀 Vào server</button>
+    <button class="btn alt" id="btn-discord">💬 Discord</button>
+    <button class="btn alt" id="btn-guide">📘 Hướng dẫn</button>
+    <button class="btn alt" id="btn-download">📥 Tải mod</button>
+  </div>
+
+  <footer>© 2026 My Minecraft Server</footer>
+
+</div>
+
+<script>
+  /* =======================
+     CHỖ CÓ THỂ SỬA
+  ======================= */
+
+  // 1. IP server
+  const SERVER_IP = "play.example.com";
+  const SERVER_PORT = "25565";
+
+  // 2. Link nút
+  const LINK_DISCORD = "https://discord.gg/yourlink";
+  const LINK_GUIDE   = "guide.html";
+  const LINK_MOD     = "https://example.com/mod.zip";
+
+  /* ======================= */
+
+  // Copy IP
+  const ipBox = document.getElementById("copy-ip");
+  ipBox.onclick = () => {
+    navigator.clipboard.writeText(SERVER_IP);
+    ipBox.innerHTML = "✅ Đã copy IP: <b>" + SERVER_IP + "</b>";
+    setTimeout(()=>{
+      ipBox.innerHTML = "Nhấn để copy IP: <b>" + SERVER_IP + "</b>";
+    },1500);
+  };
+
+  // Gán link cho nút
+  document.getElementById("btn-join").onclick = () => {
+    navigator.clipboard.writeText(SERVER_IP);
+    alert("Đã copy IP server!");
+  };
+  document.getElementById("btn-discord").onclick = () => window.open(LINK_DISCORD,"_blank");
+  document.getElementById("btn-guide").onclick   = () => window.location.href = LINK_GUIDE;
+  document.getElementById("btn-download").onclick= () => window.open(LINK_MOD,"_blank");
+
+  // Lấy số người online (API public, an toàn)
+  const statusEl = document.getElementById("player-status");
+
+  async function fetchPlayerCount(){
+    try{
+      const res = await fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}:${SERVER_PORT}`);
+      const data = await res.json();
+      if(!data.online){
+        statusEl.innerHTML = "🔴 Server offline";
+        statusEl.style.color = "#ff5555";
+        return;
+      }
+      statusEl.innerHTML = `🟢 Online: <b>${data.players.online}</b> / ${data.players.max}`;
+      statusEl.style.color = "#55ff99";
+    }catch{
+      statusEl.innerHTML = "⚠️ Không lấy được dữ liệu server";
+      statusEl.style.color = "#ffaa00";
+    }
+  }
+
+  fetchPlayerCount();
+  setInterval(fetchPlayerCount,30000);
+</script>
+
+</body>
+</html>
